@@ -17,6 +17,8 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -56,7 +58,16 @@ public class CustomOAuth2SuccessHandler implements AuthenticationSuccessHandler 
         // Generar el JWT
         String token = jwtTokenProvider.generarToken(authentication);
 
-        // Construir la respuesta en JSON igual que el login normal
+        // redirigir al frontend con el token en la URL
+        String redirectUrl = "http://localhost:5173/oauth2/success"
+            + "?token=" + URLEncoder.encode(token, StandardCharsets.UTF_8)
+            + "&username=" + URLEncoder.encode(nombre != null ? nombre : email, StandardCharsets.UTF_8)
+            + "&role=" + URLEncoder.encode(usuario.get().getRole().name(), StandardCharsets.UTF_8);
+
+
+        response.sendRedirect(redirectUrl);
+
+        /* // Construir la respuesta en JSON igual que el login normal
         AuthenticationResponse authResponse = new AuthenticationResponse(
                 token,
                 nombre != null ? nombre : email,
@@ -66,6 +77,6 @@ public class CustomOAuth2SuccessHandler implements AuthenticationSuccessHandler 
         );
 
         response.setContentType("application/json");
-        new ObjectMapper().writeValue(response.getWriter(), authResponse);
+        new ObjectMapper().writeValue(response.getWriter(), authResponse); */
     }
 }

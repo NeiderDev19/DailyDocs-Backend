@@ -30,11 +30,12 @@ public class MailConfiguration {
 	    props.put("mail.smtp.auth", "true");
 	    props.put("mail.smtp.starttls.enable", "true");
 	    props.put("mail.debug", "true");
-	    
+	    props.put("mail.smtp.ssl.trust", "smtp.gmail.com");
+
 	 // Configuraciones adicionales para SSL
-	    props.put("mail.smtp.ssl.trust", "*");
+	   /*  props.put("mail.smtp.ssl.trust", "*");
 	    props.put("mail.smtp.ssl.checkserveridentity", "false");
-	    props.put("mail.smtp.ssl.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
+	    props.put("mail.smtp.ssl.socketFactory.class", "javax.net.ssl.SSLSocketFactory"); */
 	   
 	    
 	    return mailSender;

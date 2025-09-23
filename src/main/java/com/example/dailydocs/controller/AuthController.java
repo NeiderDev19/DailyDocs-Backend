@@ -14,10 +14,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.dailydocs.config.security.JwtTokenProvider;
 import com.example.dailydocs.service.AuthService;
+import com.example.dailydocs.service.RecuperacionService;
 
 import dto.AuthenticationRequest;
 import dto.AuthenticationResponse;
@@ -30,6 +32,9 @@ public class AuthController {
 
 @Autowired
 AuthService authService;
+
+@Autowired
+RecuperacionService recuperacionService;
 
 @Autowired
 JwtTokenProvider jwtService;
@@ -49,6 +54,45 @@ JwtTokenProvider jwtService;
         authService.recodificarContraseñas();
         return ResponseEntity.ok("Contraseñas recodificadas exitosamente");
     }
+
+     @PostMapping("/enviarCodigo")
+    public ResponseEntity<String> enviarCodigoRecuperacion(@RequestParam(name = "correo") String correo ){
+        try {
+            recuperacionService.enviarCodigoVerificacion(correo);
+            return ResponseEntity.ok("El codigo de recuperacion fue enviada exitosamente");
+        } catch (Exception ex) {
+            return ResponseEntity.badRequest().body(ex.getMessage());
+        }
+      
+    }
+
+
+    @PostMapping("/verificarCodigo")
+    public ResponseEntity<String> verificarCodigo(@RequestParam String correo, @RequestParam int codigo) {
+     try {
+        if (recuperacionService.verificarCodigo(correo, codigo)) {
+            return ResponseEntity.ok("Código válido. Ahora puedes cambiar tu contraseña.");
+        }
+        return ResponseEntity.badRequest().body("Código inválido.");
+       } catch (Exception ex) {
+        return ResponseEntity.badRequest().body(ex.getMessage());
+       }
+    }
+
+    
+    @PostMapping("/cambiarContrasena")
+    public ResponseEntity<String> cambiarContrasena(@RequestParam String correo, @RequestParam String nuevaContrasena) {
+    try {
+        recuperacionService.cambiarContrasena(correo, nuevaContrasena);
+        return ResponseEntity.ok("Contraseña cambiada exitosamente.");
+    } catch (Exception ex) {
+        return ResponseEntity.badRequest().body(ex.getMessage());
+    }
+    }
+
+
+
+
 
     
 
