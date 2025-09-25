@@ -68,7 +68,8 @@ public class AuthService {
                         .filter(auth -> !auth.startsWith("ROLE_"))
                         .collect(Collectors.toList());
                 
-                Rol role = usuario.get().getRole();  
+                Rol role = usuario.get().getRole();
+
 
               
   
@@ -77,14 +78,16 @@ public class AuthService {
             usuario.get().getNombres() + " " + usuario.get().getApellidos() ,
             permisos,
             role,
-            "Login Exitoso");
+            "Login Exitoso",
+            usuario.get().getId());
         } catch (BadCredentialsException ex) {
             return new AuthenticationResponse(
                     null,
                     null,
                     List.of(),
                     null,
-                    "Credenciales invalidas " + usuarioRepository.findByCorreo(authRequest.getCorreo())
+                    "Credenciales invalidas " + usuarioRepository.findByCorreo(authRequest.getCorreo()),
+                    null
             );
         }
     }

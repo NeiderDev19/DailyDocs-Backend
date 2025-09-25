@@ -62,6 +62,7 @@ public class CustomOAuth2SuccessHandler implements AuthenticationSuccessHandler 
         String redirectUrl = "http://localhost:5173/oauth2/success"
             + "?token=" + URLEncoder.encode(token, StandardCharsets.UTF_8)
             + "&username=" + URLEncoder.encode(nombre != null ? nombre : email, StandardCharsets.UTF_8)
+            + "&id=" + URLEncoder.encode(usuario.get().getId().toString(), StandardCharsets.UTF_8)
             + "&role=" + URLEncoder.encode(usuario.get().getRole().name(), StandardCharsets.UTF_8);
 
 

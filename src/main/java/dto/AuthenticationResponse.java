@@ -9,7 +9,7 @@ import lombok.Data;
 @Data
 public class AuthenticationResponse {
 
-    
+    private Integer id;
     private String token;
     private String type = "Bearer";  // para indicar el esquema de autorización
     private String username;
@@ -17,7 +17,8 @@ public class AuthenticationResponse {
     private Rol role;
     private String mensaje;
 
-    public AuthenticationResponse(String token, String username, List<String> permisos,Rol role ,String mensaje) {
+    public AuthenticationResponse(String token, String username, List<String> permisos,Rol role ,String mensaje,Integer id) {
+        this.id = id;
         this.token = token;
         this.username = username;
         this.permisos = permisos;

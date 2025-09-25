@@ -106,6 +106,12 @@
 		</dependency>
 
 		<dependency>
+  			<groupId>org.springframework.boot</groupId>
+  			<artifactId>spring-boot-starter-websocket</artifactId>
+		</dependency>
+
+
+		<dependency>
   <groupId>me.paulschwarz</groupId>
   <artifactId>spring-dotenv</artifactId>
   <version>3.0.0</version>
@@ -121,6 +127,18 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
+
+		<dependency>
+    		<groupId>com.amazonaws</groupId>
+    			<artifactId>aws-java-sdk</artifactId>
+   				 <version>1.12.21</version>
+   					 <exclusions>
+						<exclusion>
+							<groupId>commons-logging</groupId>
+							<artifactId>commons-logging</artifactId>
+						</exclusion>
+    				</exclusions>
 		</dependency>
 
 	</dependencies>
