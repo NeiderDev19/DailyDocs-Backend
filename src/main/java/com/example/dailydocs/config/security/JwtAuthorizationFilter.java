@@ -35,6 +35,13 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
     @Autowired
     CustomUserDetailsService userDetailsService;
 
+	// ❌ No filtrar el handshake de WebSocket
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+        String path = request.getServletPath();
+        return path.startsWith("/ws"); // ignora todo lo que pase por /ws/**
+    }
+
 
     //Bearer token de acceso
 	private String obtenerJWTdeLaSolicitud(HttpServletRequest request) {

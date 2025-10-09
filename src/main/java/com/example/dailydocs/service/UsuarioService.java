@@ -8,5 +8,6 @@ public interface UsuarioService {
 
     Usuario registerUsuario(Usuario usuario);
     List<Usuario> getUser();
+    Usuario getUsuarioById(Integer id);
     
 }

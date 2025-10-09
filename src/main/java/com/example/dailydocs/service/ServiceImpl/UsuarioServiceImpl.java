@@ -42,5 +42,11 @@ public class UsuarioServiceImpl implements UsuarioService {
     public List<Usuario> getUser() {
         return usuarioRepository.findAll();
     }
+
+    @Override
+    public Usuario getUsuarioById(Integer id) {
+        return usuarioRepository.findById(id).orElseThrow(() -> 
+        new RuntimeException("no se encontro el usuario"));
+    }
     
 }

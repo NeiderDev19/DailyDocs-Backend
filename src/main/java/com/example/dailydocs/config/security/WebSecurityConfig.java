@@ -57,7 +57,8 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
             "/v3/api-docs/**",      // Documentación API
             "/swagger-ui/**",       // Swagger UI (otra forma de acceder)
             "/swagger-resources/**",
-            "/webjars/**").permitAll()  
+            "/webjars/**").permitAll() 
+            .requestMatchers("/ws/**").permitAll()
             .anyRequest().authenticated()
         )
         .headers(headers -> headers
